@@ -1,0 +1,17 @@
+# Lab 5.4 · goes in the SEPARATE public repo: thompmic/cps5981-lab5-rulesets
+#
+# This must be on `main` BEFORE you create the ruleset — the job name `test` is what
+# becomes selectable as the required status check. Create the repo with a README, push
+# this file, then build the ruleset.
+#
+# The check deliberately proves almost nothing (that README.md exists). That is a real
+# limitation of the evidence and ADR-012 should say so. What is being validated is the
+# ruleset, not the test.
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -f README.md && echo "README present"
